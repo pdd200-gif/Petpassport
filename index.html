@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>毛孩護照 原型</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<style>
+:root{--bg:#F4FBF7;--card:#fff;--ink:#2B4A41;--mute:#5D7A70;--line:#CFE6DC;--cover:#2F5D50;--accent:#17806F;--onacc:#fff;--stamp:#E5533D;--warn:#B45309;--pop:#FFD66B;--chalk:#fff;--pink:#FFB5C2;--doodle:#78B8A4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16241F;--card:#21342C;--ink:#E9F4EE;--mute:#9FB8AE;--line:#355148;--cover:#0F2A23;--accent:#4FD1B8;--onacc:#0F2A23;--stamp:#FF8A6B;--warn:#F5B85A;--pop:#E9B949;--chalk:rgba(255,255,255,.22);--pink:rgba(255,181,194,.35);--doodle:#5E8F80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16241F;--card:#21342C;--ink:#E9F4EE;--mute:#9FB8AE;--line:#355148;--cover:#0F2A23;--accent:#4FD1B8;--onacc:#0F2A23;--stamp:#FF8A6B;--warn:#F5B85A;--pop:#E9B949;--chalk:rgba(255,255,255,.22);--pink:rgba(255,181,194,.35);--doodle:#5E8F80;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg svg{width:100%;height:100%}
+.ch,.dg{fill:var(--card);stroke:var(--doodle);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.dg{stroke:var(--ink);stroke-width:3.5}.pass .dd{position:absolute;right:18px;top:96px;width:62px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.9}@media (prefers-color-scheme:dark){.blob{opacity:.1}}
+#app,.tabs{position:relative;z-index:1}
+#app{max-width:430px;margin:0 auto;padding:16px 16px 120px}
+h1{display:flex;align-items:center;gap:10px;font-size:26px;margin:4px 0 14px;letter-spacing:.06em}
+h1 svg{width:50px;height:50px}
+h2{font-size:18px;margin:22px 0 10px}
+.note{font-size:13px;color:var(--mute)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 4px 0 var(--line)}
+.pass{background:var(--cover);color:#fff;border-color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25);position:relative;overflow:hidden;padding:18px}
+.pass .name{font-size:28px;font-weight:700;margin:0}
+.pass .sub{opacity:.85;font-size:14px}
+.chip-row{margin-top:14px;padding-top:12px;border-top:2px dashed rgba(255,255,255,.4);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.chip-no{font-variant-numeric:tabular-nums;letter-spacing:.06em;font-size:15px}
+.seal{position:absolute;right:14px;top:14px;width:76px;height:76px;border:2px dashed #FFB5C2;border-radius:50%;color:#FFB5C2;display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.25;transform:rotate(-10deg)}
+.seal b{font-size:20px;display:block}
+.btn{border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px;font-weight:600;box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s,filter .2s}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.btn.fill{background:var(--pop);color:#2B3A33;border-color:#2B3A33;box-shadow:0 3px 0 #2B3A33}
+.btn.fill:active{box-shadow:0 0 0 #2B3A33}
+.pass .btn{background:transparent;border-color:#fff;color:#fff;box-shadow:0 3px 0 rgba(255,255,255,.45)}
+.btn:focus-visible,.tab:focus-visible,.pill:focus-visible,.fav:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rem b{display:block;font-size:17px}
+.days{color:var(--warn);font-weight:700}
+.stamps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:6px}
+.stamp{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:15px;padding:10px;border:3px solid var(--stamp);color:var(--stamp);transform:rotate(-6deg);background:var(--card)}
+.stamp:nth-child(2n){transform:rotate(5deg)}
+.stamp small{display:block;font-size:12px;opacity:.85}
+.stamp.due{border-style:dashed;border-color:var(--mute);color:var(--mute);transform:none}
+.visit{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.fav{border:0;background:none;font-size:26px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
+.fav.on{color:#E0A100}
+.clinic-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.clinic-h b{font-size:17px}
+.open{color:var(--accent);font-weight:700}
+.park{margin-top:10px;padding-top:10px;border-top:2px dashed var(--line);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;transition:background .2s,transform .12s}
+.pill:active{transform:scale(.94)}
+.pill.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.count{font-variant-numeric:tabular-nums;font-weight:700;margin-left:6px;display:inline-block}
+.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none}
+.tabs div{display:flex;width:100%;max-width:406px;background:var(--card);border:2px solid var(--ink);border-radius:26px;padding:4px;box-shadow:0 4px 0 var(--ink);pointer-events:auto}
+.tab{flex:1;border:0;background:none;border-radius:20px;padding:4px 0 6px;font-size:12px;color:var(--mute);min-height:54px;transition:background .25s}
+.tab span{display:block;font-size:22px;line-height:1.2}
+.tab.on{background:var(--pop);color:#2B3A33;font-weight:700}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{max-height:90vh;overflow-y:auto;background:var(--card);width:100%;max-width:430px;border-radius:28px 28px 0 0;border:2px solid var(--ink);border-bottom:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 10px;font-size:20px}
+input[type=text],textarea{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;font-size:18px}
+.big{font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.photo{height:120px;border-radius:14px;background:repeating-linear-gradient(45deg,var(--bg),var(--bg) 10px,var(--line) 10px,var(--line) 20px);display:grid;place-items:center;color:var(--mute);margin-bottom:12px}
+.warn{color:var(--warn);font-size:14px;margin:6px 0}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:9;max-width:90%;animation:rise .3s both}
+.doodle{display:block;margin:18px auto 0;width:130px}
+svg text{fill:var(--mute);font-size:10px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes stampIn{from{opacity:0;transform:scale(1.9) rotate(-24deg)}to{opacity:1}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25) rotate(-5deg);filter:brightness(1.2)}70%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes slideUp{from{transform:translateY(60%)}to{transform:none}}
+.fresh .card,.fresh .doodle{animation:rise .45s both}
+.fresh .card:nth-of-type(2){animation-delay:.06s}.fresh .card:nth-of-type(3){animation-delay:.12s}
+.fresh .stamp{animation:stampIn .45s cubic-bezier(.3,1.4,.5,1) both}
+.fresh .stamp:nth-child(2){animation-delay:.15s}.fresh .stamp:nth-child(3){animation-delay:.3s}.fresh .stamp:nth-child(4){animation-delay:.45s}
+.bump{animation:bump .45s}
+.sheet.enter{animation:slideUp .3s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+<symbol id="dogF" viewBox="0 0 100 100"><path d="M30 38C14 34 8 56 16 70C24 72 30 62 31 50Z"/><path d="M70 38C86 34 92 56 84 70C76 72 70 62 69 50Z"/><path d="M30 40C32 20 68 20 70 40C74 64 62 82 50 82C38 82 26 64 30 40Z"/><circle cx="40" cy="48" r="3" style="fill:var(--ink)"/><circle cx="60" cy="48" r="3" style="fill:var(--ink)"/><path d="M45 58Q50 54 55 58Q50 63 45 58Z" style="fill:var(--pink)"/><path d="M50 62V67M50 67Q44 72 40 68M50 67Q56 72 60 68"/><path d="M47 71Q50 80 53 71" style="fill:var(--pink)"/></symbol>
+<symbol id="dogS" viewBox="0 0 100 100"><path d="M28 90C18 66 30 46 52 48C70 50 76 70 70 90Z"/><circle cx="56" cy="32" r="17"/><path d="M44 22C34 20 32 36 40 42C46 38 46 28 44 22Z"/><path d="M70 32Q82 32 82 38Q80 44 70 42"/><circle cx="62" cy="28" r="3" style="fill:var(--ink)"/><circle cx="82" cy="35" r="3" style="fill:var(--ink)"/><path d="M28 80C14 76 12 62 20 56"/><path d="M56 70V90M66 72V90"/></symbol>
+<symbol id="bone" viewBox="0 0 100 100"><path d="M30 50H70"/><circle cx="26" cy="44" r="7"/><circle cx="26" cy="56" r="7"/><circle cx="74" cy="44" r="7"/><circle cx="74" cy="56" r="7"/></symbol>
+<symbol id="paw" viewBox="0 0 100 100"><ellipse cx="50" cy="64" rx="16" ry="13"/><circle cx="28" cy="42" r="6"/><circle cx="42" cy="30" r="6"/><circle cx="58" cy="30" r="6"/><circle cx="72" cy="42" r="6"/></symbol>
+<symbol id="heart" viewBox="0 0 100 100"><path d="M50 80C10 50 24 20 50 40C76 20 90 50 50 80Z"/></symbol><symbol id="catF" viewBox="0 0 100 100"><path d="M26 44L22 14L46 28Z"/><path d="M74 44L78 14L54 28Z"/><path d="M24 52C24 32 76 32 76 52C76 74 62 84 50 84C38 84 24 74 24 52Z"/><circle cx="40" cy="54" r="3" style="fill:var(--ink)"/><circle cx="60" cy="54" r="3" style="fill:var(--ink)"/><path d="M47 62L53 62L50 66Z" style="fill:var(--pink)"/><path d="M50 66Q46 72 42 69M50 66Q54 72 58 69"/><path d="M30 62L12 58M30 67L12 70M70 62L88 58M70 67L88 70"/></symbol><symbol id="catS" viewBox="0 0 100 100"><path d="M70 88C92 88 94 66 80 58"/><path d="M30 92C22 66 34 50 50 50C66 50 78 66 70 92Z"/><circle cx="50" cy="34" r="16"/><path d="M36 24L34 8L46 18Z"/><path d="M64 24L66 8L54 18Z"/><circle cx="44" cy="34" r="2.5" style="fill:var(--ink)"/><circle cx="56" cy="34" r="2.5" style="fill:var(--ink)"/><path d="M48 40L52 40L50 43Z" style="fill:var(--pink)"/><path d="M42 92V80M58 92V80"/></symbol>
+</defs></svg>
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><circle class="blob" cx="40" cy="120" r="90" fill="#FFE3EA" fill-opacity=".7"/><circle class="blob" cx="370" cy="300" r="110" fill="#FFF3C4" fill-opacity=".7"/><circle class="blob" cx="30" cy="560" r="100" fill="#D8EEFF" fill-opacity=".7"/><circle class="blob" cx="360" cy="740" r="110" fill="#FFE3EA" fill-opacity=".7"/></svg></div>
+<div class="bg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" class="ch" filter="url(#rough)"><use href="#catF" x="-5" y="70" width="100" height="100" transform="rotate(-10 45 120)"/><use href="#dogF" x="285" y="20" width="110" height="110" transform="rotate(8 340 75)"/><use href="#paw" x="200" y="190" width="50" height="50" style="stroke:var(--pink)"/><use href="#dogS" x="-15" y="330" width="140" height="140"/><use href="#catS" x="290" y="360" width="120" height="120"/><use href="#heart" x="150" y="470" width="50" height="50" style="stroke:var(--pink)"/><use href="#bone" x="-5" y="560" width="90" height="90" transform="rotate(-14 40 605)"/><use href="#dogF" x="300" y="560" width="100" height="100" transform="rotate(-8 350 610)"/><use href="#catF" x="120" y="640" width="100" height="100" transform="rotate(6 170 690)"/><use href="#paw" x="20" y="700" width="60" height="60" style="stroke:var(--pink)"/><use href="#dogS" x="250" y="690" width="130" height="130"/><use href="#heart" x="190" y="760" width="40" height="40" style="stroke:var(--pink)"/></svg></div>
+<div id="app"></div>
+<div class="tabs"><div id="tabs"></div></div>
+<script>
+const S={user:null,pet:{name:'小麥',sp:'狗',breed:'柴犬',bd:'2023-09-01',sex:'公',neu:'已絕育',wt:'12.4'},pd:null,tab:'home',chip:null,sheet:null,step:0,draft:'',favs:{1:true},park:{},counts:{eat:2,drink:3,walk:1,poop:2},diary:[],book:[],item:'疫苗',slot:'明天上午',remDone:false,hap:true,fresh:true,sf:false,notif:{all:true,vac:true,visit:true,med:true,info:false},lead:'3 天',calI:0,visits:[{d:'2026/10/10',h:'安心動物醫院',n:'驅蟲、量體重 12.4 公斤',c:'450',next:'2026-12-10'},{d:'2026/03/05',h:'安心動物醫院',n:'八合一疫苗',c:'800',next:''}]};
+const TABS=[['home','🐾','首頁'],['health','💉','健康'],['find','🏥','找醫院'],['daily','📒','日常'],['info','🎁','補助活動']];
+const VAC=[['狂犬病','下次 12/20',1],['八合一','2026/03/05',0],['驅蟲','2026/10/10',0],['心絲蟲','2026/11/01',0]];
+const CL=[{id:1,n:'安心動物醫院',r:'4.8',c:'1,203',d:'0.6 公里',o:'營業中',p:['路邊停車格，步行 2 分鐘','中山地下停車場，步行 4 分鐘，每小時 30 元']},
+{id:2,n:'毛毛家動物醫院',r:'4.6',c:'642',d:'1.2 公里',o:'營業中',p:['醫院旁收費停車格，步行 1 分鐘']},
+{id:3,n:'24 小時動物急診中心',r:'4.4',c:'2,310',d:'2.4 公里',o:'24 小時',p:['自設停車場，免費 2 小時']}];
+const BR={狗:['柴犬','貴賓','黃金獵犬','拉不拉多','臘腸','法國鬥牛犬','米克斯','其他'],貓:['米克斯','英國短毛貓','美國短毛貓','布偶貓','波斯貓','曼赤肯','其他']};
+const fmt=v=>v.replace(/(\d{3})(\d{4})(\d{4})(\d{0,4})/,'$1 $2 $3 $4').trim();
+const dg=(id,c)=>`<svg class="dg ${c}" viewBox="0 0 100 100" aria-hidden="true" filter="url(#rough)"><use href="#${id}"/></svg>`;
+function buzz(p){if(S.hap&&navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+function age(b){const d=new Date(b),n=new Date();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;if(isNaN(m)||m<0)return'年齡未設定';return m<12?m+' 個月':Math.floor(m/12)+' 歲'+(m%12?' '+m%12+' 個月':'')}
+function toast(t){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function login(){return `<h1 style="margin-top:36px">${dg('dogF','')}毛孩護照</h1><p class="note">用你常用的帳號直接登入，不用另外記密碼。登入後可以跨手機同步、與家人共享，也能收到 LINE 提醒。</p><div style="margin-top:24px">${['Google','Facebook','LINE','Apple'].map(p=>`<button class="btn fill" style="width:100%;margin-bottom:12px" data-a="login" data-k="${p}">使用 ${p} 登入</button>`).join('')}</div><p class="note">登入只會取得姓名與信箱，用來建立你的帳號。iPhone 上架時，需要同時提供 Apple 登入。</p>${dg('dogS','doodle')}`}
+function home(){return `<h1>${dg('dogF','')}毛孩護照</h1>
+<div class="card pass"><div class="seal"><span><b>3/4</b>疫苗已完成</span></div><svg class="dd" viewBox="0 0 100 100" aria-hidden="true" filter="url(#rough)"><use href="#${S.pet.sp==='貓'?'catF':'dogF'}"/></svg>
+<p class="name">${S.pet.name}</p><div class="sub">${S.pet.breed}・${age(S.pet.bd)}・${S.pet.sex}・${S.pet.neu}・${S.pet.wt} 公斤</div><button class="btn" style="margin-top:10px" data-a="pet">編輯毛孩資料</button>
+<div class="chip-row">${S.chip?`<span>晶片號 <span class="chip-no">${fmt(S.chip)}</span></span><button class="btn" data-a="chip">修改</button>`:`<span>尚未記錄晶片號</span><button class="btn" data-a="chip">記錄晶片號</button>`}</div></div>
+<h2>待辦提醒</h2>
+${S.remDone?'':`<div class="card rem"><b>狂犬病疫苗</b><span class="note">到期日 12/20，還有 <span class="days">32 天</span></span>
+<br><span class="note">推播：到期前 ${S.lead} 提醒你${S.notif.all&&S.notif.vac?'':'（推播已關閉）'}</span><div class="row"><button class="btn fill" data-a="goBook">預約</button><button class="btn" data-a="cal" data-i="v">加入行事曆</button><button class="btn" data-a="later">稍後提醒</button><button class="btn" data-a="skip">這次不打</button></div></div>`}
+${S.book.map((b,j)=>`<div class="card rem"><b>${b.ok?'預約已確認':'預約申請已送出'}</b><br><span class="note">${b.t}${b.ok?'，12/10 上午 10:00（示範）':'，等待醫院回覆。醫院回覆時會推播通知你'}</span><div class="row">${b.ok?`<button class="btn" data-a="cal" data-i="b${j}">加入行事曆</button><span class="note" style="align-self:center">前一天${S.notif.all&&S.notif.visit?'會推播提醒':'（推播已關閉）'}</span>`:`<button class="btn" data-a="sim" data-i="${j}">模擬醫院回覆</button>`}</div></div>`).join('')}
+${S.remDone&&!S.book.length?'<p class="note">目前沒有待辦提醒。</p>':''}
+<h2>通知設定</h2><div class="chips">${[['all','全部推播'],['vac','疫苗到期'],['visit','回診日'],['med','用藥驅蟲'],['info','補助與活動']].map(n=>{const on=n[0]==='all'?S.notif.all:(S.notif.all&&S.notif[n[0]]);return `<button class="pill ${on?'on':''}" data-a="nt" data-k="${n[0]}" aria-pressed="${!!on}">${n[1]}：${on?'開':'關'}</button>`}).join('')}<button class="pill" data-a="lead">提前 ${S.lead} 提醒</button></div><p class="note">正式 App 第一次會先詢問是否允許通知。關掉「全部推播」就不會收到任何提醒。</p><h2>震動</h2><div class="chips"><button class="pill ${S.hap?'on':''}" data-a="hap" aria-pressed="${S.hap}">震動回饋：${S.hap?'開':'關'}</button></div>
+<p class="note">網頁原型只有部分 Android 手機會震動，iPhone 要等正式 App。</p>
+<p class="note">已用 ${S.user} 帳號登入。<button class="btn" data-a="logout">登出</button></p><p class="note">原型畫面，所有資料皆為示範。</p>`}
+function health(){return `<h1>${dg('paw','')}健康記錄</h1><h2 style="margin-top:0">疫苗本</h2>
+<div class="stamps">${VAC.map(v=>`<div class="stamp ${v[2]?'due':''}"><span>${v[0]}<small>${v[1]}</small></span></div>`).join('')}</div>
+<div class="row"><button class="btn" data-a="cal" data-i="v">把下次疫苗加入行事曆</button></div><p class="note">每年應打：狂犬病、八合一。到期前會提醒你，由你決定要不要打。疫苗建議僅供參考，以獸醫為準。</p>
+<h2>看診記錄</h2>
+${S.visits.map((v,j)=>`<div class="card"><div class="visit"><div><b>${v.h}</b><br><span class="note">${v.d}・${v.n}</span></div><span>NT$${v.c}</span></div>${v.next?`<div class="row" style="align-items:center"><span>下次回診：<b>${v.next.replace(/-/g,'/')}</b></span><button class="btn" data-a="cal" data-i="${j}">加入行事曆</button></div>`:''}</div>`).join('')}
+
+<button class="btn fill" data-a="visit">新增看診記錄</button>${dg('dogS','doodle')}`}
+function find(){const L=[...CL].sort((a,b)=>!!S.favs[b.id]-!!S.favs[a.id]);return `<h1>${dg('bone','')}找醫院</h1>
+${L.map(c=>`<div class="card"><div class="clinic-h"><div><b>${c.n}</b>${S.favs[c.id]?' <span class="note">我的收藏</span>':''}<br><span>★ ${c.r}</span> <span class="note">（${c.c} 則）・${c.d}</span><br><span class="open">${c.o}</span></div>
+<button class="fav ${S.favs[c.id]?'on':''}" data-a="fav" data-i="${c.id}" aria-label="收藏 ${c.n}" aria-pressed="${!!S.favs[c.id]}">${S.favs[c.id]?'★':'☆'}</button></div>
+<div class="row"><button class="btn" data-a="park" data-i="${c.id}">附近停車場</button><button class="btn" data-a="nav">導航</button><button class="btn fill" data-a="goBook">預約申請</button></div>
+${S.park[c.id]?`<div class="park">${c.p.map(x=>`<div>${x}</div>`).join('')}</div>`:''}</div>`).join('')}
+<p class="note">評分資料更新於 11/16，來源 Google。上次看診：安心動物醫院。</p>${dg('catS','doodle')}`}
+function daily(){const K=[['eat','飲食'],['drink','飲水'],['walk','散步'],['poop','排便']];return `<h1>${dg('catF','')}日常照護</h1><h2 style="margin-top:0">今天打卡</h2>
+<div class="chips">${K.map(k=>`<button class="pill" data-a="cnt" data-k="${k[0]}">${k[1]}<span class="count">${S.counts[k[0]]}</span></button>`).join('')}</div>
+<h2>體重</h2><div class="card"><svg viewBox="0 0 300 90" width="100%" role="img" aria-label="體重由 11.8 增加到 12.4 公斤"><polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" points="15,60 85,52 155,48 225,34 285,26"/><text x="10" y="82">6 月</text><text x="130" y="82">8 月</text><text x="262" y="82">11 月</text><text x="10" y="12">11.8 公斤</text><text x="236" y="12">12.4 公斤</text></svg></div>
+<h2>日記與症狀</h2><textarea id="dia" rows="2" placeholder="今天的狀況、症狀或照片說明"></textarea>
+<div class="row"><button class="btn fill" data-a="dia">新增日記</button></div>
+${S.diary.map(d=>`<div class="card">${d}</div>`).join('')}${dg('catF','doodle')}`}
+function info(){return `<h1>${dg('heart','')}補助與活動</h1><p class="note">示範資料，之後會依你所在的縣市顯示。</p><h2 style="margin-top:0">疫苗與絕育補助</h2>${[['狂犬病疫苗免費施打（示範）','12/1 到 12/31・市府動保處・名額有限'],['絕育補助（示範）','每隻最高補助 1,000 元・經費用罄提前截止']].map(x=>`<div class="card"><b>${x[0]}</b><br><span class="note">${x[1]}</span><div class="row"><button class="btn" data-a="sub">查看公告</button><button class="btn fill" data-a="rem">提醒我</button></div></div>`).join('')}<p class="note">補助資料每週更新，來源：各縣市動保處公告。</p><h2>附近活動</h2>${[['毛孩市集','11/23 週日・1.8 公里'],['狗狗運動會','11/30 週日・4.2 公里'],['寵物友善藝文展','12/6 週六・3.1 公里']].map(x=>`<div class="card"><b>${x[0]}</b><br><span class="note">${x[1]}</span><div class="row"><button class="btn" data-a="ev">收藏</button><button class="btn" data-a="cal" data-i="e">加入行事曆</button></div></div>`).join('')}<p class="note">活動資料每週更新，過期的活動會自動移除。</p>${dg('dogF','doodle')}`}
+function sheet(){if(S.sheet==='visit'){const p=S.pd,ST='width:100%;padding:12px;font-size:16px;border:2px solid var(--line);background:var(--bg);border-radius:14px;margin-bottom:10px';return `<h3>新增看診記錄</h3><label class="note" for="vd">看診日期</label><input id="vd" type="date" data-f="d" value="${p.d}" style="${ST}"><label class="note" for="vh">醫院</label><select id="vh" data-f="h" style="${ST}">${CL.map(c=>`<option ${p.h===c.n?'selected':''}>${c.n}</option>`).join('')}</select><label class="note" for="vn">內容</label><input id="vn" type="text" data-f="n" value="${p.n}" placeholder="例如：疫苗、驅蟲、皮膚檢查" style="${ST}"><label class="note" for="vc">花費（元）</label><input id="vc" type="text" inputmode="numeric" data-f="c" value="${p.c}" style="${ST}"><label class="note" for="vx">下次回診日期（可不填）</label><input id="vx" type="date" data-f="next" value="${p.next}" style="${ST}"><div class="row"><button class="btn fill" data-a="vsave">儲存</button><button class="btn" data-a="close">取消</button></div>`}
+if(S.sheet==='cal'){const c=S.calI,txt=c==='e'?'活動':c==='v'?'狂犬病疫苗，2026/12/20':String(c)[0]==='b'?'預約：'+S.book[+String(c).slice(1)].t+'，12/10 上午 10:00':'回診：'+S.visits[c].h+'，'+S.visits[c].next.replace(/-/g,'/');return `<h3>加入行事曆</h3><p class="note">${txt}</p><div class="row"><button class="btn fill" data-a="calgo" data-k="iPhone">iPhone 行事曆</button><button class="btn fill" data-a="calgo" data-k="Google">Google 行事曆</button><button class="btn" data-a="close">取消</button></div><p class="note">正式 App 一按就會直接建立行事曆事件。</p>`}
+if(S.sheet==='pet'){const p=S.pd,ST='width:100%;padding:12px;font-size:16px;border:2px solid var(--line);background:var(--bg);border-radius:14px;margin-bottom:10px';const pl=(k,arr,v)=>`<div class="chips" style="margin-bottom:10px">${arr.map(x=>`<button class="pill ${v===x?'on':''}" data-a="${k}" data-k="${x}">${x}</button>`).join('')}</div>`;return `<h3>毛孩資料</h3><label class="note" for="pn">名字</label><input id="pn" type="text" data-f="name" value="${p.name}" style="${ST}"><p class="note">種類</p>${pl('psp',['狗','貓'],p.sp)}<label class="note" for="pb">品種</label><select id="pb" data-f="breed" style="${ST}">${BR[p.sp].map(x=>`<option ${p.breed===x?'selected':''}>${x}</option>`).join('')}</select><label class="note" for="pdb">生日</label><input id="pdb" type="date" data-f="bd" value="${p.bd}" style="${ST}"><p class="note">性別</p>${pl('psx',['公','母'],p.sex)}<p class="note">是否絕育</p>${pl('pnu',['已絕育','未絕育'],p.neu)}<label class="note" for="pw">體重（公斤）</label><input id="pw" type="text" inputmode="decimal" data-f="wt" value="${p.wt}" style="${ST}"><div class="row"><button class="btn fill" data-a="psave">儲存</button><button class="btn" data-a="close">取消</button></div>`}
+if(S.sheet==='chip'){return S.step===0?`<h3>記錄晶片號</h3><p class="note">醫生掃描後告訴你號碼，用拍照或手動輸入都可以。</p><div class="row"><button class="btn fill" data-a="shot">拍照辨識</button><button class="btn" data-a="manual">手動輸入</button></div>`
+:S.step===1?`<h3>辨識中</h3><div class="photo">正在讀取照片上的數字⋯</div>`
+:`<h3>確認晶片號</h3><div class="photo">照片預覽</div><label class="note" for="cn">請對照原件，必要時修改</label><input id="cn" class="big" type="text" inputmode="numeric" value="${S.draft}" autocomplete="off">
+<div class="warn" id="cw">${S.draft.length&&S.draft.length!==15?'多數晶片是 15 位數字，請再確認':''}</div><div class="row"><button class="btn fill" data-a="save">確認儲存</button><button class="btn" data-a="close">取消</button></div>`}
+return `<h3>預約申請</h3><p class="note">送出後由醫院用 LINE 或簡訊回覆，回覆時會推播通知你。</p><div class="chips">${['疫苗','驅蟲','一般看診'].map(x=>`<button class="pill ${S.item===x?'on':''}" data-a="item" data-k="${x}">${x}</button>`).join('')}</div>
+<p class="note">希望時段</p><div class="chips">${['明天上午','明天下午','週六上午'].map(x=>`<button class="pill ${S.slot===x?'on':''}" data-a="slot" data-k="${x}">${x}</button>`).join('')}</div>
+<div class="row"><button class="btn fill" data-a="send">送出預約申請</button><button class="btn" data-a="close">取消</button></div>`}
+function draw(){const app=document.getElementById('app'),tb=document.querySelector('.tabs');
+if(!S.user){app.className='fresh';app.innerHTML=login();document.getElementById('tabs').innerHTML='';tb.style.display='none';S.fresh=false;return}
+tb.style.display='';const v={home,health,find,daily,info}[S.tab]();app.className=S.fresh?'fresh':'';S.fresh=false;
+app.innerHTML=v+(S.sheet?`<div class="veil" data-a="veil"><div class="sheet ${S.sf?'enter':''}" role="dialog" aria-modal="true">${sheet()}</div></div>`:'');S.sf=false;
+document.getElementById('tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.tab===t[0]?'on':''}" data-a="tab" data-k="${t[0]}"><span>${t[1]}</span>${t[2]}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,k=b.dataset.k,i=b.dataset.i;
+if(a==='veil'){if(e.target===b){S.sheet=null;draw()}return}
+buzz(10);
+if(a==='login'){S.user=k;S.tab='home';S.fresh=true;buzz([14,40,24]);toast('已用 '+k+' 登入（示範）')}
+else if(a==='logout'){S.user=null;S.sheet=null}
+else if(a==='pet'){S.pd={...S.pet};S.sheet='pet';S.sf=true}
+else if(a==='psp'){S.pd.sp=k;S.pd.breed=BR[k][0]}
+else if(a==='psx'){S.pd.sex=k}
+else if(a==='pnu'){S.pd.neu=k}
+else if(a==='psave'){const n=(S.pd.name||'').trim();if(!n){buzz([25,50,25]);toast('請輸入名字');return}S.pet={...S.pd,name:n};S.sheet=null;buzz([14,40,24]);toast('毛孩資料已儲存')}
+else if(a==='tab'){S.tab=k;S.sheet=null;S.fresh=true;scrollTo(0,0)}
+else if(a==='chip'){S.sheet='chip';S.sf=true;S.step=0;S.draft=S.chip||''}
+else if(a==='shot'){S.step=1;draw();setTimeout(()=>{S.step=2;S.draft='900123456789012';buzz([14,40,24]);draw()},900);return}
+else if(a==='manual'){S.step=2}
+else if(a==='save'){const v=document.getElementById('cn').value.replace(/\D/g,'');if(!v){buzz([25,50,25]);document.getElementById('cw').textContent='請輸入晶片號';return}S.chip=v;S.sheet=null;buzz([14,40,24]);toast('晶片號已儲存')}
+else if(a==='close'){S.sheet=null}
+else if(a==='goBook'){S.sheet='book';S.sf=true}
+else if(a==='send'){S.book.push({t:`${S.item}，${S.slot}`,ok:false});S.sheet=null;buzz([14,40,24]);toast('已送出預約申請')}
+else if(a==='item'){S.item=k}else if(a==='slot'){S.slot=k}
+else if(a==='later'){S.remDone=true;toast('三天後再提醒你')}
+else if(a==='skip'){S.remDone=true;toast('已記錄：這次不打')}
+else if(a==='fav'){S.favs[i]=!S.favs[i];if(S.favs[i])buzz([10,30,16])}
+else if(a==='park'){S.park[i]=!S.park[i]}
+else if(a==='nav'){toast('示範：這裡會開啟地圖導航')}
+else if(a==='cnt'){S.counts[k]++}
+else if(a==='hap'){S.hap=!S.hap;if(S.hap)buzz(20)}
+else if(a==='nt'){S.notif[k]=!S.notif[k];if(k==='all'&&S.notif.all)toast('已開啟推播（示範）')}
+else if(a==='lead'){const L=['1 天','3 天','7 天'];S.lead=L[(L.indexOf(S.lead)+1)%3]}
+else if(a==='visit'){S.pd={d:new Date().toISOString().slice(0,10),h:CL[0].n,n:'',c:'',next:''};S.sheet='visit';S.sf=true}
+else if(a==='vsave'){const p=S.pd;S.visits.unshift({d:(p.d||'').replace(/-/g,'/'),h:p.h,n:p.n||'看診',c:p.c||'0',next:p.next||''});S.sheet=null;buzz([14,40,24]);toast(p.next&&S.notif.all&&S.notif.visit?'已儲存，回診前會推播提醒你':'看診記錄已儲存')}
+else if(a==='cal'){S.calI=/^[evb]/.test(i)?i:+i;S.sheet='cal';S.sf=true}
+else if(a==='sim'){S.book[+i].ok=true;buzz([14,40,24]);toast('醫院已確認預約（推播示範）')}
+else if(a==='calgo'){S.sheet=null;toast('示範：正式 App 會直接加入 '+k+' 行事曆')}
+else if(a==='sub'){toast('示範：會開啟官方公告')}
+else if(a==='rem'){toast('示範：截止前會推播提醒你')}
+else if(a==='ev'){toast('示範：已加入收藏')}
+else if(a==='dia'){const t=document.getElementById('dia').value.trim();if(t){S.diary.unshift(t);buzz([14,40,24])}}
+else if(a==='noop'){toast('示範：這裡會開啟新增表單')}
+draw();
+const m=[...document.querySelectorAll('[data-a="'+a+'"]')].find(x=>x.dataset.k===k&&x.dataset.i===i);if(m){m.classList.add('bump');const c=m.querySelector('.count');if(c)c.classList.add('bump')}});
+document.addEventListener('input',e=>{if(e.target.dataset.f){S.pd[e.target.dataset.f]=e.target.value}if(e.target.id==='cn'){const v=e.target.value.replace(/\D/g,'');e.target.value=v;S.draft=v;document.getElementById('cw').textContent=v.length&&v.length!==15?'多數晶片是 15 位數字，請再確認':''}});
+draw();
+</script>
+</body>
+</html>
